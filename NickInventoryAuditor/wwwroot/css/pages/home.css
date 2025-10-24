@@ -1,0 +1,127 @@
+﻿:root {
+    --bg-1: rgb(231, 230, 225);
+    --bg-2: rgb(247, 246, 231);
+    --accent: rgb(242, 161, 84);
+    --primary: rgb(49, 78, 82);
+}
+
+/* Page background and base typography */
+body {
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    color: var(--primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Centering container */
+.app-center {
+    min-height: calc(100vh - 0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* The card container - sharp corners */
+.card-sharp {
+    width: 360px;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    padding: 1.5rem;
+    border-radius: 0; /* sharp */
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.app-logo {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--bg-2);
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 0; /* sharp */
+}
+
+.app-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+}
+
+.app-sub {
+    font-size: .85rem;
+    color: rgba(49,78,82,.8);
+    margin: 0;
+}
+
+/* Button styles: absolutely no radius */
+.btn-sharp {
+    border-radius: 0 !important;
+    width: 100%;
+    padding: .85rem 1rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: none;
+    text-transform: none;
+}
+
+    /* Primary button look */
+    .btn-sharp.primary {
+        background: var(--primary);
+        color: var(--bg-2);
+        border: 1px solid rgba(0,0,0,0.04);
+    }
+
+        /*.btn-sharp.primary:active {
+            background: var(--accent);
+            color: var(--primary);
+            opacity: 0.9;
+        }*/
+
+        .btn-sharp.primary:hover,
+        .btn-sharp.primary:focus {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+    /* Secondary neutral (lighter) */
+    .btn-sharp.ghost {
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid rgba(49,78,82,0.08);
+    }
+
+        .btn-sharp.ghost:hover,
+        .btn-sharp.ghost:focus {
+            background: rgba(242,161,84,0.08);
+        }
+
+/* Vertical stack spacing */
+.btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+/* Keyboard focus visibility */
+.btn-sharp:focus-visible {
+    outline: 3px solid rgba(242,161,84,0.18);
+    outline-offset: 2px;
+}
+
+/* Small responsive tweak */
+@media (max-width:420px) {
+    .card-sharp {
+        width: 92vw;
+    }
+}

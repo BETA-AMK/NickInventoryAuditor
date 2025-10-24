@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "انتخاب انبار";
+}
+
+@section StyleInventory {
+    <link rel="stylesheet" href="~/css/pages/inventory.css" asp-append-version="true" />
+}
+
+<form asp-controller="Inventory" asp-action="Index" method="get">
+    <div class="mb-3">
+        <label for="warehouseId" class="form-label">شماره انبار</label>
+        <input type="number" class="form-control" name="warehouseId" id="warehouseId" required>
+    </div>
+    <div class="mb-3">
+        <label for="stageNumber" class="form-label">نوبت شمارش</label>
+        <input type="number" class="form-control" name="stageNumber" id="stageNumber" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">تایید</button>
+</form>

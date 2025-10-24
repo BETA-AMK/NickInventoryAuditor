@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "منو اصلی";
+}
+
+@section StyleHome {
+    <link rel="stylesheet" href="~/css/pages/home.css" asp-append-version="true" />
+}
+
+<div class="app-center">
+    <div class="card-sharp">
+        <div class="header-row">
+            <div class="app-logo">IM</div>
+            <div>
+                <p class="app-title">Inventory Manager</p>
+                <p class="app-sub">Sharp, fast — manage stock with confidence</p>
+            </div>
+        </div>
+
+
+        <div class="btn-stack">
+            <a href="/PreInventory" class="btn btn-sharp primary btn-lg">Inventory</a>
+            <a href="/Detail" class="btn btn-sharp primary btn-lg">Detail</a>
+            <a href="/Allocate" class="btn btn-sharp primary btn-lg">Allocate</a>
+        </div>
+    </div>
+</div>
