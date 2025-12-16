@@ -34,7 +34,7 @@
         </nav>
     </header> *@
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" class="">
             <div class="app-wrapper">
                 @RenderBody()
             </div>
@@ -50,5 +50,28 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    @* <script>
+        async function loadSound(file) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          const response = await fetch(file);
+          const arrayBuffer = await response.arrayBuffer();
+          clickBuffer = await audioContext.decodeAudioData(arrayBuffer);
+        }
+
+        function playClick() {
+          const sound = audioContext.createBufferSource();
+          sound.buffer = clickBuffer;
+          sound.connect(audioContext.destination);
+          sound.start(0);
+        }
+
+        document.addEventListener("click", function init() {
+          loadSound("key.mp3");
+          document.removeEventListener("click", init);
+        });
+    </script> *@
+
 </body>
+
 </html>

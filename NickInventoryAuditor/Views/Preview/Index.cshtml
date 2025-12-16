@@ -1,0 +1,107 @@
+﻿@model int;
+@{
+    ViewData["Title"] = "نمایش محصول";
+}
+
+
+@section StyleInventory {
+    <link rel="stylesheet" href="~/css/pages/preview.css" asp-append-version="true" />
+}
+
+<div class="app-wrapper">
+    <!-- On mobile we will slide `.sliding-wrapper` up to reveal `.more-info` in a full-screen manner. On desktop, everything behaves normally and the page scrolls. -->
+
+    <div class="sliding-wrapper">
+        <!-- MAIN VIEW that fits the screen without internal scrolling (mobile) -->
+        <div class="main-viewport">
+            <div class="surface fade-middle-to-top">
+
+                <div class="surface2">
+                    @* <div class="barcode-row">
+                    <input type="text" name="barcode" id="barcode" class="barcode-input" inputmode="numeric" pattern="\d*" placeholder="----------" />
+                    <button class="load-btn" id="load-product" name="load-product">load</button>
+
+                    </div> *@
+
+                    <div class="barcode-row">
+                        <button class="btn-sharp keyboard-btn" id="open-keyboard" aria-label="Open keyboard" title="Open keyboard">
+                            <!-- keyboard SVG icon (black via currentColor) -->
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-1 9H5V8h14v6zM7.5 10.5h1v1h-1v-1zm3 0h1v1h-1v-1zm3 0h1v1h-1v-1zm3 0h1v1h-1v-1zM6 14h12v1H6v-1z" />
+                            </svg>
+                        </button>
+
+                        <input type="text"
+                               name="barcode"
+                               id="barcode"
+                               class="barcode-input no-outline"
+                               inputmode="numeric"
+                               pattern="\d*"
+                               placeholder="----------"
+                               autocomplete="off"
+                               readonly/>
+
+                        <button class="btn-sharp-alt load-btn" id="load-product" name="load-product">load</button>
+
+                    </div>
+
+                    @* <input id="store-id" type="number" hidden value="@Model" /> *@
+
+                    <section class="more-info">
+                        <div class="surface">
+                            @* <h5 style="margin-top:0; color: var(--primary);">جزئیات محصول</h5> *@
+
+                            <div class="group pd-top">
+                                @{
+                                            <input id="store-id" value="@Model" type="number" readonly hidden/>
+                                    if (Model == -1)
+                                    {
+                                        <div class="main-textbox-moreinfo storage-label rtl" id="mf-store-id">تمامی انبار ها</div>
+                                    } 
+                                    else
+                                    {
+                                        <div class="main-textbox-moreinfo storage-label rtl" id="mf-store-id">انبار @Model</div>
+                                    }
+                                }
+                                
+                                <div class="group pd-top">
+                                    <div class="moreinfo-parent">
+                                        <div class="moreinfo-title">نام محصول</div>
+                                        <div class="main-textbox-moreinfo rtl" id="mf-product-name">----</div>
+                                    </div>
+                                    <div class="moreinfo-parent">
+                                        <div class="moreinfo-title">کد کالا</div>
+                                        <div class="main-textbox-moreinfo rtl" id="mf-product-code">----</div>
+                                    </div>
+                                    <div class="moreinfo-parent">
+                                        <div class="moreinfo-title">قیمت</div>
+                                        <div class="main-textbox-moreinfo rtl" id="mf-product-price">----</div>
+                                    </div>
+                                    <div class="moreinfo-parent">
+                                        <div class="moreinfo-title">موجودی</div>
+                                        <div class="main-textbox-moreinfo rtl" id="mf-product-quantity">----</div>
+                                    </div>
+                                    <div class="moreinfo-parent">
+                                        <div class="moreinfo-title">محل کالا</div>
+                                        <div class="main-textbox-moreinfo rtl" id="mf-product-location">----</div>
+                                    </div>
+                                    <div class="moreinfo-parent">
+                                        <div class="moreinfo-title">تامین کننده</div>
+                                        <div class="main-textbox-moreinfo rtl" id="mf-product-supplier">----</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/js/inventory.js"></script>
+
+<script src="~/js/scanner.js"></script>

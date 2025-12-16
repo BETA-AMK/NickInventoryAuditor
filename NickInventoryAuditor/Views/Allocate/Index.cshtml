@@ -1,0 +1,191 @@
+﻿@model string   // location
+
+@{
+    ViewData["Title"] = "تخصیص محل";
+}
+
+@section StyleInventory {
+    <link rel="stylesheet" href="~/css/pages/preview.css" asp-append-version="true" />
+}
+
+<style>
+    .result-log {
+        direction: rtl;
+        background: white;
+        color: var(--primary);
+        white-space: pre-line;
+        justify-content: center;
+        max-height: 88%;
+        overflow: scroll;
+        padding: 1rem;
+    }
+</style>
+
+<div class="app-wrapper">
+    <!-- On mobile we will slide `.sliding-wrapper` up to reveal `.more-info` in a full-screen manner. On desktop, everything behaves normally and the page scrolls. -->
+
+    <div class="sliding-wrapper">
+        <!-- MAIN VIEW that fits the screen without internal scrolling (mobile) -->
+        <div class="main-viewport">
+            <div class="surface fade-middle-to-top">
+
+                <div class="surface2">
+
+                    <div class="barcode-row">
+                        <button class="btn-sharp keyboard-btn" id="open-keyboard" aria-label="Open keyboard" title="Open keyboard">
+                            <!-- keyboard SVG icon (black via currentColor) -->
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-1 9H5V8h14v6zM7.5 10.5h1v1h-1v-1zm3 0h1v1h-1v-1zm3 0h1v1h-1v-1zm3 0h1v1h-1v-1zM6 14h12v1H6v-1z" />
+                            </svg>
+                        </button>
+
+                        <input type="text"
+                               name="barcode"
+                               id="barcode"
+                               class="barcode-input no-outline"
+                               inputmode="numeric"
+                               pattern="\d*"
+                               placeholder="----------"
+                               autocomplete="off"
+                               readonly/>
+
+                        <button class="btn-sharp-alt load-btn" id="load-product" name="load-product">load</button>
+
+                    </div>
+
+                    <input id="location" value="@Model" type="text" readonly hidden />
+                    <div id="result-log" class="form-control-row mb-3 result-log"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    (function () {
+        document.addEventListener('DOMContentLoaded', () => {
+            window.USER_MODE = false;
+            const btn = document.getElementById('load-product');
+            const barcode = document.getElementById('barcode');
+            const showKeyboard = document.getElementById('open-keyboard');
+            const quantityInput = document.getElementById('quantity');
+            const countInput = document.getElementById('count');
+            const textbox1 = document.getElementById('name');
+            const textbox2 = document.getElementById('price');
+            const mfName = document.getElementById('mf-product-name');
+            const mfPrice = document.getElementById('mf-product-price');
+            const mfCode = document.getElementById('mf-product-code');
+            const mfQuantity = document.getElementById('mf-product-quantity');
+            const mfLocation = document.getElementById('mf-product-location');
+            const mfSupplier = document.getElementById('mf-product-supplier');
+            const location = document.getElementById('location').value;
+            const resultLog = document.getElementById('result-log');
+            const stageNumber = -1;
+            // const addbtn = document.getElementById('add-btn');
+            // const removebtn = document.getElementById('rem-btn');
+            // const enterbtn = document.getElementById('enter-btn');
+            let isLoaded = false;
+            let isReadonly = true;
+
+            if (!btn) return;
+
+            /*** Load Product ***/
+            (function () {
+
+                barcode.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    console.log('barcode input is clicked!');
+                });
+
+                showKeyboard.addEventListener('click', function (e) {
+                // clickSound.currentTime = 0;
+                // clickSound.play();
+                // playClick();
+
+                if (isReadonly) {
+                    e.preventDefault();
+                    USER_MODE = true;
+                    console.log('show keyboard');
+                    barcode.readOnly = false;
+                    if (countInput) countInput.readOnly = false;
+                    showKeyboard.style.background = "var(--btnKeyboard-2)";
+                    showKeyboard.style.color = "var(--primary)";
+                } else {
+                    e.preventDefault();
+                    USER_MODE = false;
+                    barcode.readOnly = true;
+                    if (countInput) countInput.readOnly = true;
+                    showKeyboard.style.background = "var(--btnKeyboard-1)";
+                    showKeyboard.style.color = "var(--bg-2)";
+                }
+                // navigator.keyboard.unlock(); // it also turns off scanner !!!
+                isReadonly = !isReadonly;
+            });
+
+                btn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+
+                    const code = (barcode && barcode.value) ? barcode.value.trim() : '';
+                    if (!code) {
+                        // small UX feedback - change to whatever you prefer
+                        alert('لطفا بارکد را وارد کنید'); // "please enter barcode"
+                        barcode && barcode.focus();
+                        return;
+                    }
+
+                    const url = `/Allocate/AllocateProduct?barcode=${encodeURIComponent(code)}&location=${encodeURIComponent(location)}`;
+                    const origText = btn.innerText;
+                    btn.disabled = true;
+                    btn.innerText = 'Loading...';
+
+                    // timeout fallback
+                    const controller = new AbortController();
+                    const timeoutMs = 4000; // 4 second
+                    const to = setTimeout(() => controller.abort(), timeoutMs);
+
+                    try {
+                        const res = await fetch(url, {
+                            method: 'GET',
+                            headers: { 'Accept': 'application/json' },
+                            signal: controller.signal
+                        });
+
+                        clearTimeout(to);
+
+                        if (!res.ok) {
+                            throw new Error(`HTTP ${res.status}`);
+                        }
+
+                        const data = await res.json();
+
+                        if (resultLog) {
+                            if (!data.success) throw new Error(`خطا در تخصیص کالا`);
+                            if (resultLog.textContent == "") resultLog.textContent = data.message;
+                            else resultLog.textContent += "\n" + data.message;
+                        }
+
+                        isLoaded = true;
+
+                    } catch (err) {
+                        clearTimeout(to);
+                        if (err.name === 'AbortError') {
+                            alert('تاخیر بیش از حد (timeout)');
+                            barcode.value = "";
+                        } else {
+                            console.error(err);
+                            alert('خطا در تخصیص کالا');
+                            barcode.value = "";
+                        }
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerText = origText;
+                    }
+                });
+            })();
+        });
+    })();
+</script> 
+
+<script src="~/js/scanner.js"></script>

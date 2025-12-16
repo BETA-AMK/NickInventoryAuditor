@@ -1,0 +1,652 @@
+﻿:root {
+    --bg-1: rgb(231, 230, 225);
+    /* --bg-2: rgb(247, 246, 231); */
+    --bg-2: rgb(255 255 255);
+    --accent: rgb(69 204 255);
+    --primary: rgb(47 47 47);
+    --indicator-h: 26px;
+    --base1: rgb(243 254 255);
+    --base2: rgb(168 197 215);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.container {
+    background: var(--base1) !important;
+}
+
+input::placeholder {
+    color: var(--primary); 
+    opacity: 1; 
+}
+
+.rtl {
+    direction: rtl;
+    text-align: right;
+    font-family: vazirmatn;
+}
+
+/* prefer dynamic viewport unit if available */
+@supports (height: 100dvh) {
+    .main-viewport, .more-info {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+    }
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    color: var(--base1);
+    margin-bottom: 0px !important;
+/*    overflow: hidden;*/
+}
+
+.app-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    display: block;
+}
+
+/* Container that holds the sliding area (used on mobile) */
+.sliding-wrapper {
+    display: flex;
+    flex-direction: column;
+    transition: transform .38s cubic-bezier(.2,.9,.2,1);
+    will-change: transform;
+}
+
+/* MAIN VIEWPORT: fills the screen and does not scroll itself on mobile */
+.main-viewport {
+    height: 100vh; /* take full viewport */
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+/*    background: linear-gradient(180deg,var(--bg-1),var(--bg-2));*/
+    background: transparent;
+    position: relative;
+    overflow: hidden; /* prevent internal scrolling on initial view (mobile behavior adjusted via JS) */
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.surface {
+    background: var(--base2);
+    /*    border: 1px solid rgba(0,0,0,0.06);*/
+    box-shadow: 0 6px 16px rgb(0 0 0 / 22%);
+    padding: 1rem;
+    border-radius: 0;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.surface2 {
+    background: var(--base2);
+    border-radius: 0;
+    height: 70%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top row heights */
+.top-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    margin-top: .5rem;
+        height: 16%;
+        direction: rtl;
+}
+
+.left-stack {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.top-small {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: transparent;
+}
+
+    .top-small input {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        padding: .6rem .8rem;
+        border: none;
+        border-radius: 0;
+        text-align: center;
+        font-size: xx-large;
+        font-size: xxx-large;
+        color: var(--primary);
+        background: var(--bg-2);
+    }
+
+    .top-small label {
+        background: var(--accent);
+        color: var(--primary);
+        width: 100%;
+        text-align: center;
+        padding: 2px;
+    }
+
+    .top-small.child {
+        height: 50%;
+    }
+
+.top-small-mini {
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: var(--bg-2);
+}
+
+    .top-small-mini input {
+        width: 40%;
+        box-sizing: border-box;
+        padding: .6rem .8rem;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        text-align: center;
+        font-size: large;
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .top-small-mini label {
+        margin-right: 2px;
+        color: var(--primary);
+    }
+
+    .top-small-mini.child {
+        height: 50%;
+
+    }
+
+    .top-small-mini.child-div {
+        height: 100%;
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--accent);
+        border: 4px solid var(--bg-2);
+    }
+
+/* Middle big area flexible */
+
+.main-area {
+/*    flex: 1 1 auto;*/
+    min-height: 0; /* CRITICAL for flex children to allow shrinking/scrolling */
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    overflow: hidden; /* if you don't want it to scroll; change to auto if you do */
+    background: var(--bg-2);
+}
+
+.main-textbox {
+    border-bottom: 1px dashed rgba(49,78,82,0.12);
+    padding: 0.6rem 0;
+    text-align: center;
+    font-size: large;
+    color: var(--primary);
+}
+
+/* Bottom controls - fixed height to match sketch proportions */
+.bottom-row {
+    height: 30%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.enter-area {
+    /* remove fixed 200px height; use a responsive min-height */
+/*    min-height: 120px;*/
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-controls {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+    .side-controls > div {
+        flex: 1;
+        border: 1px solid rgba(0,0,0,0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+/* Buttons and icons - no radius */
+.btn-sharp {
+    border-radius: 0 !important;
+    padding: .6rem .9rem;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 22%);
+    border: none;
+}
+
+.btn-enter {
+    background: var(--bs-orange);
+    color: var(--bg-2);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    /*border: 4px solid var(--bg-2);*/
+    font-size: xx-large;
+    font-size: xxx-large;
+    font-family: vazirmatn;
+}
+
+    .btn-enter:hover,
+    .btn-enter:focus {
+        background: var(--accent);
+        color: var(--primary);
+        /*border: 4px solid var(--primary);*/
+    }
+
+.btn-plus, .btn-minus {
+    background: var(--accent);
+    color: var(--primary);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 900;
+    border-radius: 0;
+    /*border: 4px solid var(--bg-2);*/
+}
+
+.btn-minus {
+    font-family: vazirmatn;
+}
+
+    .btn-plus:hover,
+    .btn-minus:hover {
+        background: gray;
+        color: var(--bg-2);
+        /*border: 4px solid var(--accent);*/
+    }
+
+/* Narrow bottom indicator that hints at more content below */
+.more-indicator {
+    position: absolute;
+    left: 50%;
+    opacity: 70%;
+    transform: translateX(-50%);
+    bottom: 0; /* sit exactly at viewport bottom */
+    height: var(--indicator-h);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,0.02));
+    pointer-events: none; /* allow clicks to pass through to underlying content */
+}
+
+    .more-indicator .bar {
+        height: 12px;
+        width: 120px;
+        border-radius: 3px;
+        /*        background: linear-gradient(90deg,var(--primary),var(--accent));*/
+        background: linear-gradient(177deg, var(--bg-2), var(--accent));
+        opacity: 0.95;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .more-indicator .label {
+        /*        position: absolute;*/
+        bottom: 8px;
+        font-size: 12px;
+        color: rgb(17 26 28);
+        font-weight: 600;
+    }
+
+/* MORE INFO section below the viewport */
+/*.more-info {
+    padding: 1rem;
+    background: var(--bg-1);
+    overflow: auto;
+    height: 100vh;
+    -webkit-overflow-scrolling: touch;
+}*/
+
+.more-info {
+    padding: 1rem;
+    background: transparent;
+    overflow: auto;
+    height: 100vh;
+    min-height: 100vh;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+    .more-info .group {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .more-info input, .more-info textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: .6rem .8rem;
+        border: 1px solid rgba(0,0,0,0.08);
+        border-radius: 0;
+        background: var(--bg-2);
+    }
+
+/* small responsive tweak */
+@media (max-width:420px) {
+    .enter-area {
+        /*        height: 150px;*/
+        min-height: 150px;
+    }
+
+    .main-area {
+        padding: 0.5rem;
+    }
+
+    .more-indicator .bar {
+        width: 90px;
+    }
+
+    /* Make the more-info take full viewport height on mobile so sliding looks like a page */
+    .more-info {
+        min-height: 100vh;
+        height: 100vh;
+        box-sizing: border-box;
+    }
+
+    .main-viewport {
+        height: 100vh;
+    }
+    /* ensure the sliding-wrapper covers both screens to allow translateY effect */
+    .sliding-wrapper {
+        will-change: transform;
+    }
+}
+
+.barcode-row {
+    height: 12%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin: .5rem 0;
+}
+
+.barcode-input {
+    height: 100%;
+    width: 80%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+    background: var(--primary);
+    border: 4px solid var(--bg-2);
+    background: var(--bg-2);
+    text-align: center;
+    color: var(--primary);
+}
+
+.load-btn {
+    background: var(--accent);
+    color: var(--primary);
+    min-width: 90px;
+    width: 20%;
+    height: 100%;
+    padding: .4rem .6rem;
+    font-weight: 700;
+    border: 4px solid var(--bg-2);
+}
+
+    .load-btn:hover,
+    .load-btn:focus {
+        border: 4px solid var(--bg-2);
+        background: var(--primary);
+        color: var(--accent);
+    }
+
+.form-control-row {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+}
+
+.form-control-label {
+    background: var(--accent);
+    width: 60%;
+    font-size: x-large;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-family: vazirmatn;
+}
+
+.form-control-label-parent {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    border: 4px solid var(--primary);
+}
+
+.form-control-input {
+    display: block;
+    width: 40%;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--primary);
+    background-color: var(--bg-2);
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    font-size: xx-large;
+    font-size: xxx-large;
+    font-weight: 700;
+    text-align: center;
+    border: 4px solid var(--primary);
+}
+
+.form-control-btn {
+    display: inline-block;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    border-radius: .25rem;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    background: var(--primary);
+    color: var(--bg-2);
+    border-color: var(--accent);
+    border: 3px solid var(--accent);
+    width: 50%;
+    font-size: x-large;
+    font-weight: 400;
+    margin: 0 auto;
+}
+
+.form-control-btn:hover,
+.form-control-btn:focus {
+    background: var(--accent);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.surface-pre {
+    justify-content: center;
+}
+
+
+
+
+/* DEBUG */
+        /*.main-viewport {
+    outline: 2px solid rgba(255,0,0,0.35);
+}
+
+.more-info {
+    outline: 2px solid rgba(0,0,255,0.35);
+}*/
+
+
+.sharp-clicky {
+    border-radius: 0 !important;
+    padding: 0.55rem 1.2rem;
+    /* Faster, snappy effect */
+    transition: transform 0.06s linear, box-shadow 0.06s linear;
+    /* Hard-edged shadow for 3D click illusion */
+    box-shadow: 0 3px 0 rgba(0,0,0,0.45);
+}
+
+    /* Press effect (mouse + mobile) */
+    .sharp-clicky:active {
+        transform: translateY(3px);
+        box-shadow: 0 0 0 rgba(0,0,0,0.45); /* shadow collapses, sharp press */
+    }
+
+    /* Optional focus outline (keyboard users) */
+    .sharp-clicky:focus-visible {
+/*        outline: 3px solid rgba(0,123,255,0.8);*/
+/*        outline-offset: 2px;*/
+    }
+
+
+button,
+button:focus,
+button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+Specifically for mobile browsers
+button:focus-visible {
+    outline: none;
+}
+
+Remove blue border and persistent highlight
+button::-moz-focus-inner {
+    border: 0;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    Removes gray/blue tap flash -webkit-user-select: none;
+    Prevents accidental text selection on tap -moz-user-select: none;
+    user-select: none;
+}
+
+.btn-plus, .btn-minus,
+.btn:focus, .btn:hover,
+.btn:active {
+    outline: none !important;
+    border: none !important;
+    /*    box-shadow: none !important;*/
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/*This applies on phone browsers*/
+@media (hover: none) {
+    .btn-plus:hover,
+    .btn-minus:hover {
+        background: var(--accent) !important;
+        color: var(--primary) !important;
+        border: none !important;
+    }
+
+    .btn-enter:hover {
+        background: var(--bs-orange) !important;
+        color: var(--bg-2) !important;
+        border: none !important;
+    }
+
+    .btn-plus:active,
+    .btn-minus:active {
+        filter: brightness(0.6);
+        transition: filter 120ms linear;
+        background: var(--accent) !important;
+        color: var(--primary) !important;
+        border: none !important;
+    }
+
+    .btn-enter:active {
+        filter: brightness(0.6);
+        transition: filter 120ms linear;
+        background: var(--bs-orange) !important;
+        color: var(--bg-2) !important;
+        border: none !important;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover,
+    .btn:hover {
+        background: gray !important;
+        color: white !important;
+        border: none !important;
+    }
+}
+
+/*.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}*/
+
+

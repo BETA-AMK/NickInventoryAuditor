@@ -4,8 +4,8 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 -->
 <Project>
   <PropertyGroup>
-    <_PublishTargetUrl>F:\AMK\Work\Source\GIT\NickInventoryAuditor\NickInventoryAuditor\NickInventoryAuditor\bin\Release\net8.0\publish\</_PublishTargetUrl>
-    <History>True|2025-10-18T07:42:48.2954029Z||;</History>
+    <_PublishTargetUrl>F:\AMK\Work\Source\GIT\NickInventoryAuditor\NickInventoryAuditor\NickInventoryAuditor\bin\Publish</_PublishTargetUrl>
+    <History>True|2025-12-07T05:50:01.4824242Z||;True|2025-12-01T14:11:03.9895011+03:30||;False|2025-12-01T14:10:36.3043597+03:30||;True|2025-12-01T14:00:03.7881460+03:30||;True|2025-12-01T13:52:47.6741719+03:30||;True|2025-12-01T13:52:16.3505695+03:30||;True|2025-12-01T13:47:14.1494915+03:30||;True|2025-11-29T16:17:19.8585277+03:30||;True|2025-11-29T16:15:03.0775344+03:30||;True|2025-11-29T15:58:08.4742273+03:30||;True|2025-11-29T15:51:27.9915432+03:30||;False|2025-11-29T15:51:12.4913553+03:30||;True|2025-11-27T18:41:55.0573533+03:30||;True|2025-11-27T16:27:51.0889133+03:30||;True|2025-11-27T16:24:09.2510452+03:30||;True|2025-11-27T16:11:46.2321123+03:30||;True|2025-11-27T16:10:11.7898704+03:30||;False|2025-11-27T16:09:45.6456940+03:30||;False|2025-11-27T15:40:43.4964990+03:30||;False|2025-11-27T15:35:36.3324281+03:30||;False|2025-11-27T15:32:20.5203154+03:30||;True|2025-11-27T15:20:35.2207640+03:30||;True|2025-10-18T11:12:48.2954029+03:30||;</History>
     <LastFailureDetails />
   </PropertyGroup>
 </Project>

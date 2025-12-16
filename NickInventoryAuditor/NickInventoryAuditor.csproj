@@ -4,7 +4,21 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+	<FileVersion>1.1.0.0</FileVersion>
+	<!-- This is what Windows shows as PRODUCT VERSION -->
+	<InformationalVersion>1.1.0</InformationalVersion>
+	<!-- Optional but common -->
+	<Version>1.1.0</Version>
+    <Title>NickMobile</Title>
+    <PackageId>NickMobile</PackageId>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>NickMobile</AssemblyName>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\css\pages\inventory-backup.css" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\DataAccess\DataAccess.csproj" />
@@ -13,5 +27,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
   </ItemGroup>
+  
+  <ItemGroup>
+  <None Include="NickMobile.url">
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  </None>
+</ItemGroup>
 
 </Project>

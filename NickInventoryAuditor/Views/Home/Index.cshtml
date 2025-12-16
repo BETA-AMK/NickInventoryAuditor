@@ -6,7 +6,32 @@
     <link rel="stylesheet" href="~/css/pages/home.css" asp-append-version="true" />
 }
 
-<div class="app-center">
+<div class="main-viewport fade-middle-to-top">
+    <div class="surface fade-middle-to-top">
+        <div class="card-sharp">
+            <div class="header-row fade-middle-to-top-alt">
+                <div class="app-logo">
+                    <img src="~/LogoNickBarazesh.png" style="    width: 100%;
+                                                                    height: 100%;
+                                                                    object-fit: contain;"/>
+                </div>
+                <div>
+                    <p class="app-title">نیک موبایل</p>
+                    <p class="app-sub" style="font-family: 'Vazirmatn';">مدیریت و شمارش انبار - سریع و آسان</p>
+                </div>
+            </div>
+
+
+            <div class="btn-stack">
+                <a href="/PreInventory" class="btn btn-sharp primary btn-lg">انبار گردانی</a>
+                <a href="/SelectStore" class="btn btn-sharp primary btn-lg">نمایش کالا</a>
+                <a href="/PreAllocate" class="btn btn-sharp primary btn-lg">تخصیص محل</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <div class="app-center">
     <div class="card-sharp">
         <div class="header-row">
             <div class="app-logo">IM</div>
@@ -23,4 +48,4 @@
             <a href="/Allocate" class="btn btn-sharp primary btn-lg">Allocate</a>
         </div>
     </div>
-</div>
+</div> *@

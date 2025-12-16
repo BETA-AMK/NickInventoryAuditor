@@ -1,73 +1,103 @@
-﻿
+﻿@model InventoryViewModel;
 @{
-    ViewData["Title"] = "انبار گردانی";
+  ViewData["Title"] = "انبار گردانی";
 }
 
 @section StyleInventory {
-    <link rel="stylesheet" href="~/css/pages/inventory.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/pages/inventory.css" asp-append-version="true" />
 }
 
 <div class="app-wrapper">
+    @* <audio id="clickSound" src="tectile.mp3" preload="auto"></audio> *@
   <!-- On mobile we will slide `.sliding-wrapper` up to reveal `.more-info` in a full-screen manner. On desktop, everything behaves normally and the page scrolls. -->
 
   <div class="sliding-wrapper">
     <!-- MAIN VIEW that fits the screen without internal scrolling (mobile) -->
     <div class="main-viewport">
-      <div class="surface">
+            <div class="surface fade-middle-to-top">
 
-        <div class="barcode-row">
-            @* <label for="barcode" class="barcode-label">کد محصول</label> *@
-            <input type="number" name="barcode" id="barcode" class="barcode-input" placeholder="بارکد" />
-        </div>
+        <div class="surface2">
+                    @* <div class="barcode-row">
+                        <input type="text" name="barcode" id="barcode" class="barcode-input" inputmode="numeric" pattern="\d*" placeholder="----------" />
+                        <button class="load-btn" id="load-product" name="load-product">load</button>
 
-        <!-- TOP: three columns, left is stacked -->
-        <div class="top-row">
-            <div class="left-stack">
-                <div class="top-small child">
-                    <input type="number" id="quanity" placeholder="موجودی اصلی">
-                </div>
-                <div class="top-small child">
-                    <input type="number" id="count" placeholder="شمارش فعلی">
-                </div>
-            </div>
+                    </div> *@
 
-          <div class="top-small">
-            <label for="stage-number">نوبت شمارش</label>
-            <input type="number" id="stage-number" class="input" readonly>
-          </div>
-          <div class="top-small">
-            <label for="warehouse-id">شماره انبار</label>
-            <input type="number" id="warehouse-id" class="input" readonly>
-          </div>
-        </div>
+                    <div class="barcode-row">
+                        <button class="btn-sharp keyboard-btn" id="open-keyboard" aria-label="Open keyboard" title="Open keyboard">
+                            <!-- keyboard SVG icon (black via currentColor) -->
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-1 9H5V8h14v6zM7.5 10.5h1v1h-1v-1zm3 0h1v1h-1v-1zm3 0h1v1h-1v-1zm3 0h1v1h-1v-1zM6 14h12v1H6v-1z" />
+                            </svg>
+                        </button>
 
-        <!-- MIDDLE: flexible main area -->
-        <div class="main-area">
-          <div class="main-textbox">Text box 1</div>
-          <div class="main-textbox">Text box 2</div>
-          <!-- empty space reserved for lists / content - doesn't scroll here on mobile -->
+                        <input type="text"
+                                name="barcode"
+                                id="barcode"
+                               class="barcode-input no-outline"
+                                inputmode="numeric"
+                                pattern="\d*"
+                                placeholder="----------"
+                                autocomplete="off" 
+                                readonly/>
+
+                        <button class="btn-sharp-alt load-btn" id="load-product" name="load-product">load</button>
+
+                    </div>
+
+                    <div class="main-area shadow">
+                        <div class="main-textbox rtl" id="name">نام محصول</div>
+                        <div class="main-textbox rtl" id="pcode">کد محصول</div>
+                        <div class="main-textbox rtl" id="price">قیمت</div>
+                        <!-- empty space reserved for lists / content - doesn't scroll here on mobile -->
+                    </div>
+
+                    <div class="top-row">
+                        <div class="left-stack">
+                            <div class="top-small-mini child shadow">
+                                <div class="child-div">
+                                    <label for="store-id">ش.انبار</label>
+                                </div>
+                                <input type="number" id="store-id" value="@Model.StoreId" readonly aria-readonly="true" tabindex="-1">
+                            </div>
+                            <div class="top-small-mini child shadow">
+                                <div class="child-div">
+                                    <label for="stage-number">نوبت.ش</label>
+                                </div>
+                                <input type="number" id="stage-number" value="@Model.StageNumber" readonly aria-readonly="true" tabindex="-1">
+                            </div>
+                        </div>
+
+                        <div class="top-small shadow">
+                            <label for="count">شمارش فعلی</label>
+                            <input type="number" id="count" class="input no-outline" inputmode="numeric" min="0" readonly>
+                        </div>
+                        @* <div class="top-small">
+                        <label for="quantity">موجودی</label>
+                        <input type="number" id="quantity" class="input">
+                        </div> *@
+                    </div>
         </div>
 
         <!-- BOTTOM: enter on left, plus/minus stack on right -->
         <div class="bottom-row">
           <div class="enter-area">
-            <button class="btn btn-sharp btn-enter">Enter</button>
+            <button id="enter-btn" class="btn-sharp btn-enter">ثبت</button>
           </div>
 
           <div class="side-controls">
             <div class="">
-              <button class="btn btn-sharp btn-plus" aria-label="Add">+</button>
+              <button id="add-btn" class="btn-sharp btn-plus" aria-label="Add">+</button>
             </div>
             <div class="">
-              <button class="btn btn-sharp btn-minus" aria-label="Remove">-</button>
+              <button id="rem-btn" class="btn-sharp btn-minus" aria-label="Remove">-</button>
             </div>
           </div>
         </div>
 
         <!-- Narrow indicator at the bottom telling the user there's more below -->
         <div class="more-indicator" aria-hidden="true">
-          <div class="bar"></div>
-          <div class="label">More information ↓</div>
+            <div class="bar"><div class="label">More information ↓</div></div>
         </div>
 
       </div>
@@ -75,122 +105,44 @@
 
     <!-- MORE INFORMATION: located below the viewport; on mobile it will slide up into view -->
     <section class="more-info">
-      <h5 style="margin-top:0; color:var(--primary);">More information</h5>
+            <div class="surface fade-middle-to-top">
+                <h5 class="header-mf rtl">مشخصات</h5>
 
-      <div class="group">
-        <input type="text" placeholder="Field 1" />
-        <input type="text" placeholder="Field 2" />
-        <input type="text" placeholder="Field 3" />
-        <textarea rows="3" placeholder="Notes 1"></textarea>
-        <input type="text" placeholder="Field 4" />
-        <textarea rows="3" placeholder="Notes 2"></textarea>
+                <div class="group pd-top">
+                    <div class="moreinfo-parent">
+                        <div class="moreinfo-title">نام محصول</div>
+                        <div class="main-textbox-moreinfo rtl" id="mf-product-name">----</div>
+                    </div>
+                    <div class="moreinfo-parent">
+                        <div class="moreinfo-title">کد کالا</div>
+                        <div class="main-textbox-moreinfo rtl" id="mf-product-code">----</div>
+                    </div>
+                    <div class="moreinfo-parent">
+                        <div class="moreinfo-title">قیمت</div>
+                        <div class="main-textbox-moreinfo rtl" id="mf-product-price">----</div>
+                    </div>
+                    <div class="moreinfo-parent">
+                        <div class="moreinfo-title">موجودی</div>
+                        <div class="main-textbox-moreinfo rtl" id="mf-product-quantity">----</div>
+                    </div>
+                    <div class="moreinfo-parent">
+                        <div class="moreinfo-title">محل کالا</div>
+                        <div class="main-textbox-moreinfo rtl" id="mf-product-location">----</div>
+                    </div>
+                    <div class="moreinfo-parent">
+                        <div class="moreinfo-title">تامین کننده</div>
+                        <div class="main-textbox-moreinfo rtl" id="mf-product-supplier">----</div>
+                    </div>
+                </div>
+
+                <div style="height:40px;">&nbsp;</div>
       </div>
-
-      <div style="height:40px;">&nbsp;</div>
     </section>
   </div>
 </div>
 
-<script>
-// Mobile-only "slide to more-info" behavior. Desktop keeps normal scrolling.
-(function(){
-  const MOBILE_Q = '(max-width:420px)';
-  let isMobile = window.matchMedia(MOBILE_Q).matches;
-  const mq = window.matchMedia(MOBILE_Q);
-  const wrapper = document.querySelector('.sliding-wrapper');
-  const moreInfo = document.querySelector('.more-info');
-  const threshold = 80; // px needed to trigger a slide
-  let startY = 0, deltaY = 0, touching = false, isSlid = false;
+<script src="~/js/inventory.js"></script>
 
-  function setTranslate(y){
-    if(!wrapper) return;
-    wrapper.style.transform = `translateY(${y}px)`;
-  }
+<script src="~/js/mobile.js"></script>
 
-  function onTouchStart(e){
-    if(e.touches.length !== 1) return;
-    startY = e.touches[0].clientY;
-    deltaY = 0;
-    touching = true;
-  }
-
-  function onTouchMove(e){
-    if(!touching) return;
-    const currentY = e.touches[0].clientY;
-    deltaY = startY - currentY; // positive = upward swipe
-
-    // If currently not slid and user swiping up, or currently slid and swiping down
-    if((!isSlid && deltaY > 0) || (isSlid && deltaY < 0)){
-      // prevent the browser's native scroll
-      e.preventDefault();
-      // calculate interim translate
-      const viewportH = window.innerHeight;
-      let translate = isSlid ? -viewportH - deltaY : -Math.min(viewportH, deltaY);
-      // clamp
-      if(translate > 0) translate = 0;
-      if(translate < -viewportH) translate = -viewportH;
-      setTranslate(translate);
-    }
-  }
-
-  function onTouchEnd(e){
-    if(!touching) return;
-    touching = false;
-    const viewportH = window.innerHeight;
-
-    if(!isSlid && deltaY > threshold){
-      // commit slide up
-      setTranslate(-viewportH);
-      isSlid = true;
-    } else if(isSlid && deltaY < -threshold){
-      // commit slide down
-      setTranslate(0);
-      isSlid = false;
-    } else {
-      // revert to current state
-      setTranslate(isSlid ? -viewportH : 0);
-    }
-
-    deltaY = 0;
-  }
-
-  function enableTouch(){
-    if(!wrapper) return;
-    // lock body scroll while mobile sliding is enabled
-    document.documentElement.style.height = '100%';
-    document.body.style.height = '100%';
-    document.body.style.overflow = 'hidden';
-    wrapper.addEventListener('touchstart', onTouchStart, {passive: true});
-    wrapper.addEventListener('touchmove', onTouchMove, {passive: false});
-    wrapper.addEventListener('touchend', onTouchEnd, {passive: true});
-  }
-
-  function disableTouch(){
-    if(!wrapper) return;
-    document.body.style.overflow = '';
-    wrapper.removeEventListener('touchstart', onTouchStart);
-    wrapper.removeEventListener('touchmove', onTouchMove);
-    wrapper.removeEventListener('touchend', onTouchEnd);
-    // ensure transform reset
-    setTranslate(0);
-    isSlid = false;
-  }
-
-  function handleChange(event){
-    isMobile = event.matches;
-    if(isMobile) enableTouch(); else disableTouch();
-  }
-
-  // Initialize based on current viewport
-  if(isMobile){ enableTouch(); }
-  // watch for viewport changes
-  mq.addEventListener('change', handleChange);
-
-  // Clean-up on page unload
-  window.addEventListener('unload', function(){
-    mq.removeEventListener('change', handleChange);
-    disableTouch();
-  });
-})();
-</script>
-
+<script src="~/js/scanner.js"></script>

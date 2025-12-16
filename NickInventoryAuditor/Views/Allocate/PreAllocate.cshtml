@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "تعیین محل";
+}
+
+@section StyleInventory {
+    <link rel="stylesheet" href="~/css/pages/inventory.css" asp-append-version="true" />
+}
+
+<form asp-controller="Allocate" asp-action="Index" method="get">
+    <div class="main-viewport">
+        <div class="surface surface-pre fade-middle-to-top">
+            <div class="form-control-row mb-3">
+                <input type="text" class="form-control-input no-outline" name="location" id="location" placeholder="---" required>
+                <div class="form-control-label-parent">
+                    <label for="location" class="form-control-label">محل</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-sharp form-control-btn">ثبت</button>
+        </div>
+    </div>
+</form>

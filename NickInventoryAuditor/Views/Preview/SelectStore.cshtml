@@ -1,0 +1,27 @@
+﻿@model List<int>
+@{
+    ViewData["Title"] = "انتخاب انبار";
+}
+
+@section StyleHome {
+    <link rel="stylesheet" href="~/css/pages/home.css" asp-append-version="true" />
+}
+
+<div class="main-viewport fade-middle-to-top">
+    <div class="surface fade-middle-to-top">
+        <div class="card-sharp">
+
+            <div class="btn-stack">
+                @{
+                    foreach(var store in Model)
+                    {
+                        <a href="/Preview?store=@store" class="btn btn-sharp primary btn-lg">انبار @store</a>
+                    }
+                }
+                <a href="/Preview?store=-1" class="btn btn-sharp primary btn-lg">تمام انبار ها</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

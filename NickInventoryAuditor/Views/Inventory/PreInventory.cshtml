@@ -7,14 +7,22 @@
 }
 
 <form asp-controller="Inventory" asp-action="Index" method="get">
-    <div class="mb-3">
-        <label for="warehouseId" class="form-label">شماره انبار</label>
-        <input type="number" class="form-control" name="warehouseId" id="warehouseId" required>
-    </div>
-    <div class="mb-3">
-        <label for="stageNumber" class="form-label">نوبت شمارش</label>
-        <input type="number" class="form-control" name="stageNumber" id="stageNumber" required>
-    </div>
+    <div class="main-viewport">
+        <div class="surface surface-pre fade-middle-to-top">
+            <div class="form-control-row mb-3">
+                <input type="number" min="1" class="form-control-input no-outline" name="storeId" id="storeId" placeholder="---" required>
+                <div class="form-control-label-parent">
+                    <label for="storeId" class="form-control-label">شماره انبار</label>
+                </div>
+            </div>
+            <div class="form-control-row mb-3">
+                <input type="number" min="1" class="form-control-input no-outline" name="stageNumber" id="stageNumber" placeholder="---" required>
+                <div class="form-control-label-parent">
+                    <label for="stageNumber" class="form-control-label">نوبت شمارش</label>
+                </div>
+            </div>
 
-    <button type="submit" class="btn btn-primary w-100">تایید</button>
+            <button type="submit" class="btn-sharp form-control-btn">ثبت</button>
+        </div>
+    </div>
 </form>

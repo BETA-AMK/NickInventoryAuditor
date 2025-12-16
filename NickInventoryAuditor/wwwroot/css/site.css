@@ -2,10 +2,35 @@ html {
     font-size: 14px;
 }
 
+:root {
+    --bg-1: rgb(231, 230, 225);
+    /* --bg-2: rgb(247, 246, 231); */
+    --bg-2: rgb(255 255 255);
+    /*    --accent: rgb(69 204 255);*/
+    --accent: navajowhite;
+    --accent-2: #e3c392;
+    --accent-button: #2b94cc;
+    --primary: rgb(47 47 47);
+    --indicator-h: 26px;
+    --base1: rgb(243 254 255);
+    /*    --base2: rgb(168 197 215);*/
+    --base2: #8ec9eb;
+    --btnKeyboard-1: gray;
+    --btnKeyboard-2: lightgreen;
+}
+
 .app-wrapper {
     max-width: 425px;
     margin: 0 auto;
     width: 100%;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @media (min-width: 768px) {
@@ -14,8 +39,8 @@ html {
     }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.no-outline:focus {
+    outline: none;
 }
 
 html {
@@ -23,6 +48,62 @@ html {
     min-height: 100%;
 }
 
-body {
-    margin-bottom: 60px;
+label {
+    font-family: vazirmatn;
 }
+
+.app-wrapper {
+    max-width: 600px;
+}
+
+/* <-- Global Button Styles */
+.btn-sharp {
+    border-radius: 0 !important;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 22%);
+    border: none;
+    border-radius: 0 !important;
+    transition: transform 0.06s linear, box-shadow 0.06s linear;
+    font-family: Vazirmatn;
+}
+
+    .btn-sharp:active {
+        transform: translateY(3px);
+        box-shadow: 0 6px 8px rgb(0 0 0 / 22%);
+        filter: brightness(0.96);
+    }
+
+.price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+    direction: rtl; /* important for Persian */
+    font-family: "Tahoma", "Verdana", sans-serif;
+    font-size: 1.1rem;
+    padding: .35rem .6rem;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #fff 0%, #fbfbff 100%);
+    border: 1px solid #e3e7f3;
+    box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+
+    .price .amount {
+        font-weight: 700;
+        letter-spacing: .2px;
+    }
+
+    .price .currency {
+        font-size: .9rem;
+        color: #4a5568;
+        opacity: .9;
+    }
+
+    /* small / muted variant */
+    .price.small {
+        font-size: 0.95rem;
+        padding: .25rem .45rem;
+        border-radius: 6px;
+    }
+
+
+
